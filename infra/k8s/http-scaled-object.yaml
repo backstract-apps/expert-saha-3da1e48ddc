@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: expert-saha-3da1e48ddc-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-8919dd-coll-8c294e34285340dca07a4624fc83e01b/ # e.g. /infallible-naveen-... expert-saha-3da1e48ddc/
+  scaleTargetRef:
+    name: expert-saha-3da1e48ddc-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: expert-saha-3da1e48ddc-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

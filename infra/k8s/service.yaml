@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: expert-saha-3da1e48ddc-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: expert-saha-3da1e48ddc
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
